@@ -1,0 +1,17 @@
+{
+  "name": "@ng-core-ui/components",
+  "version": "0.1.0",
+  "sideEffects": [
+    "./styles.css"
+  ],
+  "peerDependencies": {
+    "@angular/core": ">=22.3.4 <23"
+  },
+  "dependencies": {
+    "tslib": "^2.9.1"
+  },
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./styles.css": "./styles.css"
+  }
+}

@@ -1,0 +1,14 @@
+@import url('../../../dist/components/styles.css');
+
+body {
+  margin: 0;
+  background: var(--ui-surface);
+  color: var(--ui-foreground);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}

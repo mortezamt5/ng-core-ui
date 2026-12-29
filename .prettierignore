@@ -1,0 +1,11 @@
+.angular/
+.nx/
+.cache/
+dist/
+coverage/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+docs/adr/
+docs/architecture-audit.md
+docs/version-matrix.md

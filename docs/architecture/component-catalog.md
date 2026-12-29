@@ -1,0 +1,14 @@
+# Component catalog
+
+The [Prompt 00 audit](../architecture-audit.md#spartan-capability-matrix) records Spartan coverage and acquisition IDs. Each published component gets its own [contract page](../components/).
+
+| Sequence | Planned public APIs                                                                                                                                                                | Status                                                                                                           |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| 1        | Button                                                                                                                                                                             | Internal Helm source verified in Phase 1. Public `@ng-core-ui/components/button` begins in Prompt 02.            |
+| 2        | Badge, Card, Alert, Separator, Skeleton, Empty, Avatar, Icon, Spinner, Progress, Breadcrumb                                                                                        | Planned foundations                                                                                              |
+| 3        | Accordion, Tabs, Input, Textarea, Checkbox, Radio Group, Switch, Slider, Native Select, Select, Combobox, Autocomplete, Field, Label, Input Group, Input OTP, Toggle, Toggle Group | Planned interaction and typed forms                                                                              |
+| 4        | Dialog, Alert Dialog, Popover, Tooltip, Dropdown Menu, Sheet, Drawer, Toast                                                                                                        | Planned overlays and feedback                                                                                    |
+| 5        | Calendar, Date Picker, Date Range Picker                                                                                                                                           | Planned Gregorian ISO contract with Jalali display                                                               |
+| 6        | Table, Pagination, Data Grid, File Upload, Attachment                                                                                                                              | Planned composition, including `@ng-core-ui/components/data-grid` after the pinning and virtualization prototype |
+
+Declare a secondary entry only after the facade, tests, and docs are ready. See [coding standards](../development/coding-standards.md).

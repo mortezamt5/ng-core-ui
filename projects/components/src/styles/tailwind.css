@@ -1,0 +1,22 @@
+@layer theme, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(ui);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(ui) source(none);
+
+@source '../../';
+@source not '../internal/spartan';
+
+:root,
+[data-ui-theme='light'] {
+  color-scheme: light;
+
+  --ui-surface: #fff;
+  --ui-foreground: #171717;
+}
+
+[data-ui-theme='dark'] {
+  color-scheme: dark;
+
+  --ui-surface: #171717;
+  --ui-foreground: #fafafa;
+}

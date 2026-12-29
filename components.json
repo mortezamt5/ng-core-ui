@@ -1,0 +1,5 @@
+{
+  "componentsPath": "projects/components/src/internal/spartan",
+  "importAlias": "@ng-core-ui-internal/helm",
+  "style": "vega"
+}

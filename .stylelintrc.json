@@ -1,0 +1,18 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "overrides": [
+    {
+      "files": "projects/components/src/styles/tailwind.css",
+      "rules": {
+        "at-rule-no-unknown": [
+          true,
+          {
+            "ignoreAtRules": ["source"]
+          }
+        ],
+        "import-notation": "string",
+        "at-rule-prelude-no-invalid": null
+      }
+    }
+  ]
+}

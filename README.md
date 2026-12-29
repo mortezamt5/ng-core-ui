@@ -1,6 +1,21 @@
 # NG Core UI
 
-NG Core UI is an enterprise Angular component library published as `@ng-core-ui/components` for a private JFrog Artifactory npm registry. The repository is in the audit and architecture phase. Component implementation has not started.
+NG Core UI is an Angular component library distributed as `@ng-core-ui/components` through JFrog Artifactory.
 
-The audit, compatibility decisions, Spartan capability matrix, public API boundary, risks, and ordered implementation plan are in [docs/architecture-audit.md](docs/architecture-audit.md). Version evidence and official documentation links are in [docs/version-matrix.md](docs/version-matrix.md). Long-lived decisions are recorded in [docs/adr](docs/adr).
+Phase 1 includes an Angular 22 APF build, standalone playground, precompiled theme CSS, and isolated consumer tests. See [architecture](docs/architecture/overview.md), [component catalog](docs/architecture/component-catalog.md), and [implementation status](docs/development/implementation-status.md).
 
+## Development
+
+Use Node 26.15.1 and PNPM 12.31.0. Run commands from the workspace root.
+
+```text
+pnpm install --frozen-lockfile
+pnpm check
+pnpm start
+```
+
+For browser verification, run `pnpm exec playwright install chromium`, then `pnpm test:e2e` and `pnpm package:smoke --browser`. To use an installed Chrome, set `PLAYWRIGHT_CHANNEL=chrome` in your shell.
+
+## Consumer stylesheet
+
+Import `@ng-core-ui/components/styles.css` once in global styles. The package README documents light and dark theme scopes. Button is the first planned component entry point in Prompt 02.

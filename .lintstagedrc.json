@@ -1,0 +1,5 @@
+{
+  "*.{ts,mjs,html}": ["eslint --fix", "prettier --write"],
+  "projects/**/*.css": ["stylelint --fix", "prettier --write"],
+  "*.{json,md,yml,yaml}": ["prettier --write --ignore-unknown"]
+}
