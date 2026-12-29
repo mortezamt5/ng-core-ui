@@ -1,7 +1,7 @@
 import { Directive, computed, inject, input, type Signal } from '@angular/core';
 import { UiCore, mergeUiSettings } from './ui-core';
 import type { UiMessageKey } from './ui-messages';
-import type { UiScopeOptions, UiSettings } from './ui-settings';
+import type { UiPalette, UiScopeOptions, UiSettings } from './ui-settings';
 
 @Directive({
   selector: '[uiScope]',
@@ -30,7 +30,7 @@ export class UiScope {
     return typeof theme === 'string' ? theme : (theme.base ?? 'blue');
   });
 
-  protected readonly palette = computed(() => {
+  protected readonly palette: Signal<UiPalette | undefined> = computed(() => {
     const { theme, mode } = this.settings();
     return typeof theme === 'string' ? undefined : theme[mode];
   });

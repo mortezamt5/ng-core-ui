@@ -13,6 +13,12 @@
     "importHelpers": true,
     "skipLibCheck": true,
     "paths": {
+      "@ng-core-ui/components": ["./projects/components/src/public-api.ts"],
+      "@ng-core-ui/components/button": ["./projects/components/button/src/public-api.ts"],
+      "@ng-core-ui/components/icon": ["./projects/components/icon/src/public-api.ts"],
+      "@ng-core-ui/components/icon/catalog": [
+        "./projects/components/icon/catalog/src/public-api.ts"
+      ],
       "@ng-core-ui-internal/helm/*": ["./projects/components/src/internal/spartan/*/src/index.ts"]
     }
   },

@@ -41,7 +41,7 @@ body {
   gap: var(--ui-space-1);
 }
 
-.playground :is(button, select),
+.playground :is(button:not(.ui-button-control), select),
 .preview-overlay button {
   min-block-size: var(--ui-control-size-md);
   padding-inline: var(--ui-space-3);
@@ -52,13 +52,13 @@ body {
   font: inherit;
 }
 
-.playground :is(button, select):focus-visible,
+.playground :is(button:not(.ui-button-control), select):focus-visible,
 .preview-overlay button:focus-visible {
   outline: var(--ui-focus-width) solid var(--ui-focus-ring);
   outline-offset: var(--ui-focus-offset);
 }
 
-.playground button:disabled {
+.playground button:not(.ui-button-control):disabled {
   background: var(--ui-disabled);
   color: var(--ui-disabled-foreground);
 }

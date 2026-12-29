@@ -48,6 +48,28 @@ export async function verifyHydration(directory) {
       await expect(scope).toHaveAttribute('dir', 'ltr');
       await expect(scope).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       await expect(scope.locator('.brand-sample')).toHaveCSS('color', 'rgb(121, 33, 172)');
+      const save = page.getByRole('button', { name: 'Save draft' });
+      await expect(save).toHaveCSS('background-color', 'rgb(121, 33, 172)');
+      await expect(save).toHaveCSS('border-radius', '4px');
+      await expect(page.getByRole('button', { name: 'Unavailable' })).toBeDisabled();
+      const draft = page.getByRole('textbox', { name: 'Draft' });
+      await draft.fill('Changed');
+      await page.getByRole('button', { name: 'Reset draft' }).click();
+      await expect(draft).toHaveValue('Original');
+      const grid = page.getByRole('button', { name: 'Grid' });
+      await grid.press('Space');
+      await expect(grid).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.getByRole('button', { name: 'List' })).toHaveAttribute(
+        'aria-pressed',
+        'false',
+      );
+      await save.press('Enter');
+      await expect(page.locator('output')).toHaveText('save');
+      await expect(save).toHaveAttribute('aria-busy', 'true');
+      await expect(page.locator('ui-button [role=status]').first()).toHaveText('در حال بارگذاری…');
+      await save.press('Enter');
+      await expect(save).toBeFocused();
+      await expect(page.locator('output')).toHaveText('save');
       const nativeStyles = await page.evaluate(() => {
         const { document, getComputedStyle } = globalThis;
         const heading = document.querySelector('h1');
@@ -75,6 +97,10 @@ export async function verifyHydration(directory) {
       await page.getByRole('button', { name: 'Activate' }).click();
       await expect(scope).toHaveAttribute('lang', 'en-US');
       await expect(scope).toHaveAttribute('dir', 'rtl');
+      await expect(page.getByRole('img', { name: 'Back' }).locator('svg')).toHaveCSS(
+        'transform',
+        'matrix(-1, 0, 0, 1, 0, 0)',
+      );
       await expect(scope).toHaveAttribute('data-ui-appearance', 'glass');
       await expect(page.getByText('No results.')).toBeVisible();
       await expect(scope).toHaveCSS('background-color', 'rgb(23, 23, 23)');

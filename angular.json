@@ -18,6 +18,12 @@
           "options": {
             "tsConfig": "projects/components/tsconfig.lib.json",
             "outputPath": "dist/components",
+            "allowedNonPeerDependencies": [
+              "@lucide/angular",
+              "@spartan-ng/brain",
+              "tailwindcss",
+              "tw-animate-css"
+            ],
             "assets": [
               {
                 "glob": "styles.css",
@@ -31,6 +37,11 @@
               },
               {
                 "glob": "THIRD_PARTY_NOTICES.md",
+                "input": "projects/components/src",
+                "output": "."
+              },
+              {
+                "glob": "LICENSE-LUCIDE",
                 "input": "projects/components/src",
                 "output": "."
               }
@@ -104,7 +115,9 @@
             },
             "coverageInclude": [
               "projects/playground/src/app/playground.ts",
-              "projects/components/src/internal/core/*.ts"
+              "projects/components/src/internal/core/*.ts",
+              "projects/components/button/src/ui-*.ts",
+              "projects/components/icon/src/ui-*.ts"
             ]
           }
         }

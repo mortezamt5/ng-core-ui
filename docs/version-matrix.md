@@ -19,6 +19,7 @@ Verified on 2026-12-29 against the publishers' npm metadata, release indexes, do
 | Playwright | 1.66.1 | Browser-level accessibility and interaction checks. | [Playwright installation](https://playwright.dev/docs/intro), [Playwright npm](https://www.npmjs.com/package/@playwright/test) |
 | axe-core | 4.14.1 | Browser accessibility checks alongside manual and automated keyboard tests. | [axe-core npm](https://www.npmjs.com/package/axe-core) |
 | Lucide Angular | 1.96.0 | Use `@lucide/angular`, which supersedes deprecated `lucide-angular`. Keep icon names typed and resolve through a bounded registry. | [Lucide Angular guide](https://lucide.dev/guide/packages/lucide-angular), [Lucide Angular npm](https://www.npmjs.com/package/@lucide/angular) |
+| Angular Lucide | 1.96.0 | Angular 17 or newer. Named glyph imports and a separate catalog provider support runtime names. | [Angular Lucide](https://lucide.dev/guide/packages/angular) |
 | RxJS | 7.8.2 | Supported by Angular 22 and Spartan. | [RxJS npm](https://www.npmjs.com/package/rxjs) |
 | Spartan-generated utility dependencies | `cn` 0.5.2, `class-variance-authority` 0.7.1 | Add to the distributable when emitted code imports them. Both satisfy the generator's Button manifest. | [Spartan generator manifest](https://github.com/spartan-ng/spartan/blob/bbdfe3c28a5cf187c135bd41b27354355f739848/libs/cli/src/generators/ui/supported-ui-libraries.json), [cn npm](https://www.npmjs.com/package/cn), [CVA npm](https://www.npmjs.com/package/class-variance-authority) |
 

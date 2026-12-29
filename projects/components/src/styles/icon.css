@@ -1,0 +1,13 @@
+.ui-icon {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+
+.ui-icon > svg {
+  display: block;
+}
+
+.ui-icon.ui-icon-mirror:dir(rtl) > svg {
+  transform: scaleX(-1);
+}

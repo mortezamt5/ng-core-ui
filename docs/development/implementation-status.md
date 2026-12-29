@@ -5,7 +5,7 @@
 | Prompt 00                       | Complete. [Audit](../architecture-audit.md), [version matrix](../version-matrix.md), and [ADRs](../architecture/decisions/).                                                                                 |
 | Prompt 01                       | Foundation implemented. Strict workspace and frozen PNPM install, APF/CSS build, playground, engineering guidance, quality gates, and packed consumer verified locally.                                      |
 | Shared design-system foundation | Implemented and verified. [Design system](../design-system.md), [scope ADR](../adr/0006-scoped-ui-configuration.md), and [Spartan provenance](../../projects/components/src/internal/spartan/PROVENANCE.md). |
-| Public component phases         | Button facade and other entries are pending. See the [catalog](../architecture/component-catalog.md) for reuse decisions and sequencing.                                                                     |
+| Public component phases         | Button, Button Group, Button Toggle, Toggle Group, and Icon are implemented. See the [catalog](../architecture/component-catalog.md) for reuse decisions and sequencing.                                     |
 
 ## Phase 1 evidence
 
@@ -33,4 +33,4 @@ Verified with Node 26.15.1 and PNPM 12.31.0. `pnpm install --frozen-lockfile` pa
 
 GitHub Actions execution and live Artifactory publishing remain pending repository-side configuration and a release tag. The local release gates need no credentials.
 
-The next component phase adds `@ng-core-ui/components/button` with a native host and library-owned API, adapts the class merge and theme integration, adds component coverage, and extends the packed consumer to exercise the button entry point. The toast queue, broader catalog, and Data Grid pinning and virtualization prototype are also pending.
+The toast queue, broader catalog, and Data Grid pinning and virtualization prototype remain pending.

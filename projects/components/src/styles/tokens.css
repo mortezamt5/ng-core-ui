@@ -83,6 +83,7 @@
   --ui-shadow-sm: 0 1px 3px rgb(0 0 0 / 16%);
   --ui-shadow-md: 0 5px 16px rgb(0 0 0 / 20%);
   --ui-shadow-lg: 0 10px 32px rgb(0 0 0 / 27%);
+  --ui-shadow-raised: 0 4px 0 light-dark(rgb(0 0 0 / 24%), rgb(0 0 0 / 60%)), var(--ui-shadow-md);
   --ui-popover-inline-size: 18rem;
   --ui-z-dropdown: 1000;
   --ui-z-popover: 1100;
@@ -110,7 +111,7 @@
 :where([data-ui-appearance='raised']) {
   --ui-radius-control: 0.5rem;
   --ui-radius-surface: 0.75rem;
-  --ui-elevation: 0 4px 0 light-dark(rgb(0 0 0 / 24%), rgb(0 0 0 / 60%)), var(--ui-shadow-md);
+  --ui-elevation: var(--ui-shadow-raised);
 }
 
 :where([data-ui-appearance='glass']) {

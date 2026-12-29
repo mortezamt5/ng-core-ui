@@ -5,13 +5,24 @@
     "./styles.css"
   ],
   "peerDependencies": {
-    "@angular/core": ">=22.3.4 <23"
+    "@angular/cdk": ">=22.3.5 <23",
+    "@angular/common": ">=22.3.4 <23",
+    "@angular/core": ">=22.3.4 <23",
+    "@angular/forms": ">=22.3.4 <23",
+    "rxjs": "^7.8.2"
   },
   "dependencies": {
-    "tslib": "^2.9.1"
+    "@lucide/angular": "1.96.0",
+    "@spartan-ng/brain": "1.11.3",
+    "tailwindcss": "4.3.5",
+    "tslib": "^2.9.1",
+    "tw-animate-css": "1.5.0"
   },
   "exports": {
     ".": "./src/public-api.ts",
+    "./button": "./button/src/public-api.ts",
+    "./icon": "./icon/src/public-api.ts",
+    "./icon/catalog": "./icon/catalog/src/public-api.ts",
     "./styles.css": "./styles.css"
   }
 }

@@ -8,16 +8,36 @@ import {
   type UiTheme,
 } from '../../../components/src/public-api';
 import { HlmPopoverImports } from '@ng-core-ui-internal/helm/popover';
+import {
+  UiButton,
+  UiButtonGroup,
+  UiButtonToggle,
+  UiButtonToggleGroup,
+  type UiButtonToggleSelection,
+} from '@ng-core-ui/components/button';
+import { UiIcon } from '@ng-core-ui/components/icon';
 
 @Component({
   selector: 'app-root',
-  imports: [BidiModule, UiScope, ...HlmPopoverImports],
+  imports: [
+    BidiModule,
+    UiScope,
+    UiButton,
+    UiButtonGroup,
+    UiButtonToggle,
+    UiButtonToggleGroup,
+    UiIcon,
+    ...HlmPopoverImports,
+  ],
   templateUrl: './playground.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Playground {
   protected readonly core = inject(UiCore);
   protected readonly popover = signal<'closed' | 'open'>('closed');
+  protected readonly loading = signal(false);
+  protected readonly view = signal<UiButtonToggleSelection>('list');
+  protected readonly filters = signal<UiButtonToggleSelection>(['active']);
   protected readonly themes: readonly { label: string; value: UiTheme }[] = [
     { label: 'Blue', value: 'blue' },
     { label: 'Emerald', value: 'emerald' },

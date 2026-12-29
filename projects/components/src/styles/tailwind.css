@@ -4,6 +4,8 @@
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(ui) source(none);
 @import './tokens.css';
 @import './popover.css';
+@import './icon.css';
+@import './button.css';
 
 @source '../../';
 @source not '../internal/spartan';

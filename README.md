@@ -18,4 +18,4 @@ For browser verification, run `pnpm exec playwright install chromium`, then `pnp
 
 ## Consumer stylesheet
 
-Import `@ng-core-ui/components/styles.css` once in global styles. The package README documents light and dark theme scopes. Button is the first planned component entry point in Prompt 02.
+Import `@ng-core-ui/components/styles.css` once in global styles. The package README documents light and dark theme scopes. Button and Icon are available from their secondary entry points.

@@ -118,3 +118,106 @@ test('themes a detached Spartan overlay and preserves keyboard focus', async ({ 
   expect(Math.abs(reopenedTrigger.x - reopenedDialog.x)).toBeLessThan(3);
   await page.keyboard.press('Escape');
 });
+
+test('joins buttons and moves focus in visual order across LTR and RTL', async ({ page }) => {
+  await page.goto('/');
+  const navigation = page.getByRole('group', { name: 'Navigation' });
+  const previous = navigation.getByRole('button', { name: 'Previous' });
+  const next = navigation.getByRole('button', { name: 'Next' });
+  const back = page.getByRole('img', { name: 'Back' }).locator('svg');
+  const physicalLeft = page.getByRole('img', { name: 'Physical left' }).locator('svg');
+  await expect(previous).toHaveCSS('border-top-left-radius', '6px');
+  await expect(previous).toHaveCSS('border-top-right-radius', '0px');
+  await expect(next).toHaveCSS('border-left-width', '0px');
+  await expect(back).toHaveCSS('transform', 'none');
+
+  await previous.press('ArrowRight');
+  await expect(next).toBeFocused();
+  await expect(next).toHaveCSS('outline-style', 'solid');
+  await next.press('Home');
+  await expect(previous).toBeFocused();
+  await next.press('End');
+  await expect(next).toBeFocused();
+
+  await page.getByRole('button', { name: 'Right-to-left preview' }).click();
+  await expect(previous).toHaveCSS('border-top-right-radius', '6px');
+  await expect(previous).toHaveCSS('border-top-left-radius', '0px');
+  await expect(next).toHaveCSS('border-right-width', '0px');
+  await expect(back).toHaveCSS('transform', 'matrix(-1, 0, 0, 1, 0, 0)');
+  await expect(physicalLeft).toHaveCSS('transform', 'none');
+  await previous.press('ArrowLeft');
+  await expect(next).toBeFocused();
+
+  const order = page.getByRole('group', { name: 'Order' });
+  const up = order.getByRole('button', { name: 'Move up' });
+  const down = order.getByRole('button', { name: 'Move down' });
+  await expect(up).toHaveCSS('border-bottom-right-radius', '0px');
+  await expect(down).toHaveCSS('border-top-width', '0px');
+  await up.press('ArrowDown');
+  await expect(down).toBeFocused();
+});
+
+test('preserves focus while loading and operates toggle selections with keyboard', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByLabel('Locale').selectOption('fa-IR');
+  const download = page.getByRole('button', { name: 'Download' });
+  await download.press('Enter');
+  await expect(download).toBeFocused();
+  await expect(download).toHaveAttribute('aria-busy', 'true');
+  await expect(page.getByText('در حال بارگذاری…')).toHaveAttribute('role', 'status');
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await expect(download).not.toHaveAttribute('aria-busy');
+
+  const view = page.getByRole('group', { name: 'View' });
+  const grid = view.getByRole('button', { name: 'Grid' });
+  await view.getByRole('button', { name: 'List' }).press('ArrowRight');
+  await expect(grid).toBeFocused();
+  await grid.press('Space');
+  await expect(grid).toHaveAttribute('aria-pressed', 'true');
+  await expect(view.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'false');
+  await grid.press('Enter');
+  await expect(grid).toHaveAttribute('aria-pressed', 'true');
+
+  const filters = page.getByRole('group', { name: 'Filters' });
+  const archived = filters.getByRole('button', { name: 'Archived' });
+  await expect(filters.getByRole('button', { name: 'Paused' })).toBeDisabled();
+  await filters.getByRole('button', { name: 'Active' }).press('ArrowRight');
+  await expect(archived).toBeFocused();
+  await archived.press('Enter');
+  await expect(archived).toHaveAttribute('aria-pressed', 'true');
+  await expect(filters.getByRole('button', { name: 'Active' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+});
+
+test('applies button size, color, and elevation tokens across presets', async ({ page }) => {
+  await page.goto('/');
+  const solid = page.getByRole('button', { name: 'Solid' });
+  const raised = page.getByRole('button', { name: 'Raised' });
+  const outline = page.getByRole('button', { name: 'Outline' });
+  const iconOnly = page.getByRole('button', { name: 'Settings' });
+  const appearance = page.getByLabel('Appearance');
+  for (const [preset, radius] of [
+    ['flat', '6px'],
+    ['material', '4px'],
+    ['raised', '8px'],
+    ['glass', '10px'],
+    ['minimal', '2px'],
+  ]) {
+    await appearance.selectOption(preset);
+    await expect(solid).toHaveCSS('border-radius', radius);
+  }
+  await expect(raised).toHaveCSS('box-shadow', /0px 4px 0px/);
+  await expect(outline).toHaveCSS('min-height', '32px');
+  await expect(solid).toHaveCSS('min-height', '40px');
+  await expect(raised).toHaveCSS('min-height', '48px');
+  await expect(iconOnly).toHaveCSS('min-width', '40px');
+  await page.getByLabel('Density').selectOption('compact');
+  await expect(solid).toHaveCSS('min-height', '32px');
+  await page.getByRole('button', { name: 'Dark mode' }).click();
+  await page.getByLabel('Color theme').selectOption({ label: 'Emerald' });
+  await expect(solid).toHaveCSS('background-color', 'rgb(110, 231, 183)');
+});

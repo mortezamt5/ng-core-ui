@@ -48,14 +48,23 @@ for (const [name, specifier] of Object.entries(pkg.exports)) {
   assert.equal(declarations.trim(), api[name], 'Review the public declarations for ' + name);
 }
 
+const secondaryManifests = Object.entries(pkg.exports)
+  .filter(([name, entry]) => name !== '.' && entry.types)
+  .map(([name]) => name.slice(2) + '/package.json');
+const npmIgnore = (await read(join(dist, '.npmignore'))).split(/\r?\n/);
+for (const manifest of secondaryManifests) {
+  assert(npmIgnore.includes('/' + manifest), 'Secondary manifest must be excluded from tarball');
+}
+
 for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
   if (!file.isFile()) continue;
 
   const path = join(file.parentPath, file.name);
   const allowed =
-    /^(README\.md|LICENSE[^/]*|THIRD_PARTY_NOTICES\.md|package\.json|styles\.css|fesm2022\/[^/]+\.mjs(?:\.map)?|types\/[^/]+\.d\.ts(?:\.map)?)$/;
+    /^(README\.md|\.npmignore|LICENSE[^/]*|THIRD_PARTY_NOTICES\.md|package\.json|styles\.css|fesm2022\/[^/]+\.mjs(?:\.map)?|types\/[^/]+\.d\.ts(?:\.map)?)$/;
+  const packagePath = relative(dist, path).replaceAll('\\', '/');
   assert(
-    allowed.test(relative(dist, path).replaceAll('\\', '/')),
+    allowed.test(packagePath) || secondaryManifests.includes(packagePath),
     'Unexpected file in package: ' + path,
   );
   if (file.name.endsWith('.d.ts') || file.name.endsWith('.mjs')) {
@@ -71,6 +80,12 @@ for (const file of await readdir(dist, { recursive: true, withFileTypes: true })
 }
 
 const spartanLicense = await read(join(root, 'projects/components/src/internal/spartan/LICENSE'));
+assert.equal(
+  await read(join(dist, 'LICENSE-LUCIDE')),
+  await read(join(root, 'node_modules/@lucide/angular/LICENSE')),
+);
+const iconBundle = await read(join(dist, pkg.exports['./icon'].default));
+assert(!/\bicons\s+as\b|@ng-core-ui\/components\/icon\/catalog/.test(iconBundle));
 assert.equal(await read(join(dist, 'LICENSE')), spartanLicense);
 assert((await read(join(dist, 'THIRD_PARTY_NOTICES.md'))).includes('Spartan'));
 const rootBundle = await read(join(dist, pkg.exports['.'].default));

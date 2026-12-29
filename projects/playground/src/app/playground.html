@@ -103,4 +103,59 @@
       </ng-template>
     </div>
   </section>
+  <section class="preview-surface" aria-labelledby="buttons-title" lang="en">
+    <h2 id="buttons-title">Buttons</h2>
+    <div class="preview-controls">
+      <ui-button icon="circle-check">Solid</ui-button>
+      <ui-button variant="outline" color="success" size="sm">Outline</ui-button>
+      <ui-button variant="ghost" color="danger">Ghost</ui-button>
+      <ui-button variant="secondary">Secondary</ui-button>
+      <ui-button variant="flat" color="warning">Flat</ui-button>
+      <ui-button variant="raised" size="lg">Raised</ui-button>
+      <ui-button variant="icon-only" aria-label="Settings" icon="settings" />
+    </div>
+    <div class="preview-controls">
+      <ui-button [loading]="loading()" icon="download" (click)="loading.set(true)"
+        >Download</ui-button
+      >
+      <ui-button variant="outline" [disabled]="!loading()" (click)="loading.set(false)"
+        >Cancel</ui-button
+      >
+      <ui-button disabled>Disabled action</ui-button>
+    </div>
+    <ui-button fullWidth variant="outline" color="neutral">
+      <ui-icon uiButtonPrefix name="user-round" />
+      Profile
+      <ui-icon uiButtonSuffix name="chevron-right" mirrorInRtl />
+    </ui-button>
+    <div class="preview-controls">
+      <ui-button-group aria-label="Navigation">
+        <ui-button variant="outline" icon="arrow-left" mirrorIconInRtl>Previous</ui-button>
+        <ui-button variant="outline" icon="arrow-right" mirrorIconInRtl>Next</ui-button>
+      </ui-button-group>
+      <ui-button-toggle-group aria-label="View" [(value)]="view" [allowEmpty]="false">
+        <ui-button-toggle value="list">List</ui-button-toggle>
+        <ui-button-toggle value="grid">Grid</ui-button-toggle>
+      </ui-button-toggle-group>
+      <ui-button-toggle-group aria-label="Filters" mode="multiple" [(value)]="filters">
+        <ui-button-toggle value="active">Active</ui-button-toggle>
+        <ui-button-toggle value="paused" disabled>Paused</ui-button-toggle>
+        <ui-button-toggle value="archived">Archived</ui-button-toggle>
+      </ui-button-toggle-group>
+      <ui-button-toggle icon="check">Pin</ui-button-toggle>
+      <ui-button-group aria-label="Order" orientation="vertical">
+        <ui-button variant="outline">Move up</ui-button>
+        <ui-button variant="outline">Move down</ui-button>
+      </ui-button-group>
+    </div>
+  </section>
+  <section class="preview-surface" aria-labelledby="icons-title" lang="en">
+    <h2 id="icons-title">Icons</h2>
+    <div class="preview-controls">
+      <ui-icon name="circle-check" label="Verified" color="var(--ui-success)" [size]="32" />
+      <ui-icon name="user-round" label="User" [strokeWidth]="1.5" />
+      <ui-icon name="arrow-left" label="Back" mirrorInRtl />
+      <ui-icon name="arrow-left" label="Physical left" />
+    </div>
+  </section>
 </main>
