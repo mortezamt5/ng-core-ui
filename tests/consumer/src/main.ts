@@ -1,6 +1,6 @@
 import { bootstrapApplication, provideClientHydration } from '@angular/platform-browser';
-import { App } from './app';
+import { App, consumerUi } from './app';
 
-bootstrapApplication(App, { providers: [provideClientHydration()] }).catch((error: unknown) =>
-  console.error(error),
+bootstrapApplication(App, { providers: [provideClientHydration(), consumerUi] }).catch(
+  (error: unknown) => console.error(error),
 );

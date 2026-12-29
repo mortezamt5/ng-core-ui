@@ -1,20 +1,33 @@
-import { Component, signal } from '@angular/core';
-import '@ng-core-ui/components';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { provideUiCore, UiCore, UiScope } from '@ng-core-ui/components';
+
+export const consumerUi = provideUiCore({
+  theme: 'emerald',
+  appearance: 'material',
+  locale: 'fa-IR',
+  translations: { 'fa-IR': { 'state.empty': 'فهرست خالی است.' } },
+});
 
 @Component({
   selector: 'app-root',
+  imports: [UiScope],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main>
-      <h1>NG Core UI packed consumer</h1>
-      <button type="button" (click)="activate()">Activate</button>
-      <p>{{ activated() ? 'Activated' : 'Ready' }}</p>
+    <h1>NG Core UI packed consumer</h1>
+    <p>Unscoped consumer content</p>
+    <main uiScope #scope="uiScope">
+      <p class="brand-sample">{{ scope.translate('state.empty') }}</p>
+      <button
+        type="button"
+        (click)="
+          core.configure({ locale: 'en-US', direction: 'rtl', mode: 'dark', appearance: 'glass' })
+        "
+      >
+        Activate
+      </button>
     </main>
   `,
 })
 export class App {
-  protected readonly activated = signal(false);
-
-  protected activate(): void {
-    this.activated.set(true);
-  }
+  protected readonly core = inject(UiCore);
 }

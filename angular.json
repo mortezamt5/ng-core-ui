@@ -23,6 +23,16 @@
                 "glob": "styles.css",
                 "input": ".cache/styles",
                 "output": "."
+              },
+              {
+                "glob": "LICENSE",
+                "input": "projects/components/src/internal/spartan",
+                "output": "."
+              },
+              {
+                "glob": "THIRD_PARTY_NOTICES.md",
+                "input": "projects/components/src",
+                "output": "."
               }
             ]
           },
@@ -92,7 +102,10 @@
               "functions": 85,
               "lines": 85
             },
-            "coverageInclude": ["projects/playground/src/app/playground.ts"]
+            "coverageInclude": [
+              "projects/playground/src/app/playground.ts",
+              "projects/components/src/internal/core/*.ts"
+            ]
           }
         }
       }

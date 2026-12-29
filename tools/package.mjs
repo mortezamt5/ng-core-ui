@@ -70,6 +70,15 @@ for (const file of await readdir(dist, { recursive: true, withFileTypes: true })
   }
 }
 
+const spartanLicense = await read(join(root, 'projects/components/src/internal/spartan/LICENSE'));
+assert.equal(await read(join(dist, 'LICENSE')), spartanLicense);
+assert((await read(join(dist, 'THIRD_PARTY_NOTICES.md'))).includes('Spartan'));
+const rootBundle = await read(join(dist, pkg.exports['.'].default));
+assert(
+  !/@spartan-ng|@lucide\/angular|tailwindcss/.test(rootBundle),
+  'Unexpected root runtime import',
+);
+
 assert.equal(pkg.exports['./styles.css'], './styles.css');
 const css = await read(join(dist, 'styles.css'));
 assert(css.includes('--ui-surface:') && css.includes('--ui-foreground:'));

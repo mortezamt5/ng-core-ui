@@ -1,6 +1,106 @@
-<main [attr.dir]="direction()">
-  <h1>NG Core UI Playground</h1>
-  <button type="button" [attr.aria-pressed]="rtl()" (click)="toggleDirection()">
-    Right-to-left preview
-  </button>
+<main uiScope #scope="uiScope" class="playground">
+  <h1 lang="en">NG Core UI Playground</h1>
+  <div class="preview-controls" lang="en">
+    <button
+      type="button"
+      [attr.aria-pressed]="scope.settings().direction === 'rtl'"
+      (click)="core.configure({ direction: scope.settings().direction === 'ltr' ? 'rtl' : 'ltr' })"
+    >
+      Right-to-left preview
+    </button>
+    <label>
+      Locale
+      <select #locale (change)="core.configure({ locale: locale.value })">
+        <option value="en-US">English</option>
+        <option value="fa-IR" lang="fa">فارسی</option>
+      </select>
+    </label>
+    <label>
+      Color theme
+      <select #theme (change)="core.configure({ theme: themes[theme.selectedIndex].value })">
+        @for (option of themes; track option.label) {
+        <option>{{ option.label }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Appearance
+      <select
+        #appearance
+        (change)="core.configure({ appearance: appearances[appearance.selectedIndex] })"
+      >
+        @for (option of appearances; track option) {
+        <option>{{ option }}</option>
+        }
+      </select>
+    </label>
+    <label>
+      Density
+      <select #density (change)="core.configure({ density: densities[density.selectedIndex] })">
+        @for (option of densities; track option) {
+        <option [selected]="option === 'comfortable'">{{ option }}</option>
+        }
+      </select>
+    </label>
+    <button
+      type="button"
+      [attr.aria-pressed]="scope.settings().mode === 'dark'"
+      (click)="core.configure({ mode: scope.settings().mode === 'light' ? 'dark' : 'light' })"
+    >
+      Dark mode
+    </button>
+  </div>
+
+  <section class="preview-surface" aria-labelledby="sample-title">
+    <h2 id="sample-title" lang="en">Design system preview</h2>
+    <p aria-live="polite">{{ scope.translate('state.empty') }}</p>
+    <div class="preview-controls" lang="en">
+      <span class="preview-primary">Primary</span>
+      <span class="preview-secondary">Secondary</span>
+      <button type="button" disabled>Disabled</button>
+    </div>
+
+    <div
+      hlmPopover
+      [dir]="scope.settings().direction"
+      [state]="popover()"
+      [role]="null"
+      align="start"
+      (stateChanged)="popover.set($event)"
+    >
+      <button type="button" hlmPopoverTrigger lang="en">Open overlay</button>
+      <ng-template hlmPopoverPortal>
+        <section
+          hlmPopoverContent
+          [uiScope]="scope.settings()"
+          #overlayScope="uiScope"
+          class="preview-overlay"
+          role="dialog"
+          aria-labelledby="overlay-title"
+        >
+          <header hlmPopoverHeader>
+            <h2 id="overlay-title" hlmPopoverTitle lang="en">Overlay preview</h2>
+            <p hlmPopoverDescription>{{ overlayScope.translate('state.loading') }}</p>
+          </header>
+          <button
+            type="button"
+            lang="en"
+            (click)="core.configure({ mode: overlayScope.settings().mode === 'light' ? 'dark' : 'light' })"
+          >
+            Toggle overlay mode
+          </button>
+          <button
+            type="button"
+            lang="en"
+            (click)="core.configure({ direction: overlayScope.settings().direction === 'ltr' ? 'rtl' : 'ltr' })"
+          >
+            Toggle overlay direction
+          </button>
+          <button type="button" (click)="popover.set('closed')">
+            {{ overlayScope.translate('action.close') }}
+          </button>
+        </section>
+      </ng-template>
+    </div>
+  </section>
 </main>

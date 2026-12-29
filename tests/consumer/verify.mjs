@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { URL } from 'node:url';
 
-await import('@ng-core-ui/components');
+// This standalone Node probe imports partial APF without the Angular linker.
+await import('@angular/compiler');
+const { UiCore, UiScope, provideUiCore } = await import('@ng-core-ui/components');
+assert(UiCore && UiScope && provideUiCore);
+for (const name of ['tailwindcss', '@spartan-ng/brain', '@spartan-ng/cli']) {
+  await assert.rejects(access(join('node_modules', name)), { code: 'ENOENT' });
+}
 const packedCss = await readFile(
   new URL(import.meta.resolve('@ng-core-ui/components/styles.css')),
   'utf8',
@@ -22,6 +28,17 @@ assert(
   'Angular did not prerender the consumer',
 );
 assert(markup.includes('ngh='), 'Prerendered consumer is missing hydration annotations');
+const scoped = markup.match(/<main\b[^>]+>/)?.[0];
+assert(scoped, 'Prerendered consumer is missing the configured UI scope');
+for (const attr of [
+  'lang="fa-IR"',
+  'dir="ltr"',
+  'data-ui-color-theme="emerald"',
+  'data-ui-appearance="material"',
+]) {
+  assert(scoped.includes(attr), 'Prerendered UI scope is missing ' + attr);
+}
+assert(markup.includes('فهرست خالی است.'));
 console.log(
   'Verified strict tarball install, APF import, compiled CSS and hydration-ready SSR output.',
 );

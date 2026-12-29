@@ -1,14 +1,100 @@
+@import url('@angular/cdk/overlay-prebuilt.css');
 @import url('../../../dist/components/styles.css');
 
 body {
   margin: 0;
   background: var(--ui-surface);
   color: var(--ui-foreground);
-  font-family: system-ui, sans-serif;
 }
 
-main {
-  max-inline-size: 56rem;
-  margin-inline: auto;
-  padding: clamp(1.5rem, 5vw, 4rem);
+.playground {
+  box-sizing: border-box;
+  min-block-size: 100dvb;
+  padding: clamp(var(--ui-space-4), 5vw, var(--ui-space-8));
+  background: var(--ui-background);
+  color: var(--ui-foreground);
+  font-family: var(--ui-font-family);
+  line-height: var(--ui-line-height);
+}
+
+.playground h1,
+.playground h2,
+.playground p,
+.preview-overlay h2,
+.preview-overlay p {
+  margin-block: 0;
+}
+
+.playground h1 {
+  margin-block-end: var(--ui-space-4);
+}
+
+.preview-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--ui-density-gap);
+}
+
+.preview-controls label {
+  display: grid;
+  gap: var(--ui-space-1);
+}
+
+.playground :is(button, select),
+.preview-overlay button {
+  min-block-size: var(--ui-control-size-md);
+  padding-inline: var(--ui-space-3);
+  border: var(--ui-border-width) solid var(--ui-border);
+  border-radius: var(--ui-radius-control);
+  background: var(--ui-surface);
+  color: var(--ui-surface-foreground);
+  font: inherit;
+}
+
+.playground :is(button, select):focus-visible,
+.preview-overlay button:focus-visible {
+  outline: var(--ui-focus-width) solid var(--ui-focus-ring);
+  outline-offset: var(--ui-focus-offset);
+}
+
+.playground button:disabled {
+  background: var(--ui-disabled);
+  color: var(--ui-disabled-foreground);
+}
+
+.preview-surface {
+  display: grid;
+  gap: var(--ui-density-gap);
+  max-inline-size: 42rem;
+  margin-block-start: var(--ui-space-6);
+  padding-block: var(--ui-density-padding);
+  padding-inline: var(--ui-density-padding);
+  border: var(--ui-border-width) solid var(--ui-border);
+  border-radius: var(--ui-radius-surface);
+  background: color-mix(in srgb, var(--ui-surface) var(--ui-surface-tint), transparent);
+  color: var(--ui-surface-foreground);
+  box-shadow: var(--ui-elevation);
+  backdrop-filter: var(--ui-surface-filter);
+}
+
+.preview-primary,
+.preview-secondary {
+  padding-block: var(--ui-space-1);
+  padding-inline: var(--ui-space-3);
+  border-radius: var(--ui-radius-control);
+}
+
+.preview-primary {
+  background: var(--ui-primary);
+  color: var(--ui-primary-foreground);
+}
+
+.preview-secondary {
+  background: var(--ui-secondary);
+  color: var(--ui-secondary-foreground);
+}
+
+.cdk-overlay-container {
+  z-index: var(--ui-z-popover);
 }

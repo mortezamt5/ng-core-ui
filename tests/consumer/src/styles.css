@@ -4,3 +4,13 @@ body {
   background: var(--ui-surface);
   color: var(--ui-foreground);
 }
+
+main {
+  --ui-primary: #7921ac;
+
+  background: var(--ui-surface);
+}
+
+.brand-sample {
+  color: var(--ui-primary);
+}

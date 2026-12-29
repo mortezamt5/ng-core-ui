@@ -1,14 +1,44 @@
-import { Component, computed, signal } from '@angular/core';
+import { BidiModule } from '@angular/cdk/bidi';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import {
+  UiCore,
+  UiScope,
+  type UiAppearance,
+  type UiDensity,
+  type UiTheme,
+} from '../../../components/src/public-api';
+import { HlmPopoverImports } from '@ng-core-ui-internal/helm/popover';
 
 @Component({
   selector: 'app-root',
+  imports: [BidiModule, UiScope, ...HlmPopoverImports],
   templateUrl: './playground.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Playground {
-  protected readonly rtl = signal(false);
-  protected readonly direction = computed(() => (this.rtl() ? 'rtl' : 'ltr'));
-
-  protected toggleDirection(): void {
-    this.rtl.update((rtl) => !rtl);
-  }
+  protected readonly core = inject(UiCore);
+  protected readonly popover = signal<'closed' | 'open'>('closed');
+  protected readonly themes: readonly { label: string; value: UiTheme }[] = [
+    { label: 'Blue', value: 'blue' },
+    { label: 'Emerald', value: 'emerald' },
+    { label: 'Violet', value: 'violet' },
+    { label: 'Orange', value: 'orange' },
+    { label: 'Slate', value: 'slate' },
+    {
+      label: 'Custom',
+      value: {
+        base: 'slate',
+        light: { '--ui-primary': '#861e50' },
+        dark: { '--ui-primary': '#f5adde', '--ui-primary-foreground': '#43051e' },
+      },
+    },
+  ];
+  protected readonly appearances: readonly UiAppearance[] = [
+    'flat',
+    'material',
+    'raised',
+    'glass',
+    'minimal',
+  ];
+  protected readonly densities: readonly UiDensity[] = ['compact', 'comfortable', 'spacious'];
 }

@@ -43,8 +43,42 @@ export async function verifyHydration(directory) {
       assert(response?.ok());
       assert((await response.text()).includes('ngh='));
       await expect(page.locator('app-root[ngh]')).toHaveCount(0);
+      const scope = page.getByRole('main');
+      await expect(scope).toHaveAttribute('lang', 'fa-IR');
+      await expect(scope).toHaveAttribute('dir', 'ltr');
+      await expect(scope).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(scope.locator('.brand-sample')).toHaveCSS('color', 'rgb(121, 33, 172)');
+      const nativeStyles = await page.evaluate(() => {
+        const { document, getComputedStyle } = globalThis;
+        const heading = document.querySelector('h1');
+        const button = document.querySelector('button');
+        const frame = document.createElement('iframe');
+        document.body.append(frame);
+        const cleanDocument = frame.contentDocument;
+        const cleanHeading = cleanDocument.body.appendChild(cleanDocument.createElement('h1'));
+        const cleanButton = cleanDocument.body.appendChild(cleanDocument.createElement('button'));
+        const headingKeys = ['font-size', 'font-weight', 'margin-block-start', 'margin-block-end'];
+        const buttonKeys = ['border-top-style', 'font-size', 'padding-inline-start'];
+        const compare = (element, clean, keys) =>
+          keys.every(
+            (key) =>
+              getComputedStyle(element).getPropertyValue(key) ===
+              frame.contentWindow.getComputedStyle(clean).getPropertyValue(key),
+          );
+        const result =
+          compare(heading, cleanHeading, headingKeys) && compare(button, cleanButton, buttonKeys);
+        frame.remove();
+        return result;
+      });
+      assert(nativeStyles, 'Library CSS changed native document or form styles');
+
       await page.getByRole('button', { name: 'Activate' }).click();
-      await expect(page.getByText('Activated')).toBeVisible();
+      await expect(scope).toHaveAttribute('lang', 'en-US');
+      await expect(scope).toHaveAttribute('dir', 'rtl');
+      await expect(scope).toHaveAttribute('data-ui-appearance', 'glass');
+      await expect(page.getByText('No results.')).toBeVisible();
+      await expect(scope).toHaveCSS('background-color', 'rgb(23, 23, 23)');
+      await expect(scope.locator('.brand-sample')).toHaveCSS('color', 'rgb(121, 33, 172)');
       await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
       assert.deepEqual(pageErrors, []);
       console.log(
