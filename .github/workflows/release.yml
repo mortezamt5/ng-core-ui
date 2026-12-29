@@ -28,7 +28,7 @@ jobs:
       - run: pnpm release:verify "$GITHUB_REF_NAME"
       - run: pnpm package:pack
       - run: pnpm package:smoke dist/release/*.tgz
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@v7
         with:
           name: verified-npm-package
           path: dist/release/*.tgz
