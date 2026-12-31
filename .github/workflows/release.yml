@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: '26.15.1'
           package-manager-cache: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: verified-npm-package
           path: release
